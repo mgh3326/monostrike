@@ -16,6 +16,7 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   late Game _game;
+  bool _isKeypadVisible = true;
 
   @override
   void initState() {
@@ -127,24 +128,44 @@ class _GameScreenState extends State<GameScreen> {
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              reverse: true,
-              itemCount: _game.guessHistory.length,
-              itemBuilder: (context, index) {
-                final result =
-                    _game.guessHistory[_game.guessHistory.length - 1 - index];
-                return GuessRow(result: result);
+            flex: 3,
+            child: GestureDetector(
+              onTap: () {
+                setState(() {
+                  _isKeypadVisible = false;
+                });
               },
+              child: ListView.builder(
+                padding: const EdgeInsets.all(16),
+                reverse: true,
+                itemCount: _game.guessHistory.length,
+                itemBuilder: (context, index) {
+                  final result =
+                      _game.guessHistory[_game.guessHistory.length - 1 - index];
+                  return GuessRow(result: result);
+                },
+              ),
             ),
           ),
-          _buildInputArea(),
-          NumberPad(
-            usedDigits: _usedDigits,
-            onDigitPressed: _onDigitPressed,
-            onDeletePressed: _onDeletePressed,
-            onClearPressed: _onClearPressed,
-            isInputFull: _game.isInputFull,
+          GestureDetector(
+            onTap: () {
+              setState(() {
+                _isKeypadVisible = true;
+              });
+            },
+            child: _buildInputArea(),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 200),
+            child: _isKeypadVisible
+                ? NumberPad(
+                    usedDigits: _usedDigits,
+                    onDigitPressed: _onDigitPressed,
+                    onDeletePressed: _onDeletePressed,
+                    onClearPressed: _onClearPressed,
+                    isInputFull: _game.isInputFull,
+                  )
+                : const SizedBox.shrink(),
           ),
         ],
       ),

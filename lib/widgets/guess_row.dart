@@ -54,7 +54,7 @@ class GuessRow extends StatelessWidget {
       parts.join(' '),
       style: Theme.of(context).textTheme.titleMedium?.copyWith(
         color: AppTheme.textPrimary,
-        fontSize: 14,
+        fontSize: 28,
         fontWeight: FontWeight.bold,
       ),
     );

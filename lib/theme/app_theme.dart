@@ -7,6 +7,7 @@ class AppTheme {
   static const Color textPrimary = Color(0xFF1A1A1A);
   static const Color textSecondary = Color(0xFF333333);
   static const Color textDisabled = Color(0xFFCCCCCC);
+  static const Color textMedium = Color(0xFF666666);
   static const Color border = Color(0xFF1A1A1A);
   static const Color boxFilled = Color(0xFF000000);
   static const Color boxLight = Color(0xFFE0E0E0);

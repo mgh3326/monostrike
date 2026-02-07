@@ -117,9 +117,11 @@ class NumberPad extends StatelessWidget {
         child: Center(
           child: Text(
             '←',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontSize: 28, height: 1.0),
+            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+              fontSize: 28,
+              height: 1.0,
+              color: AppTheme.textMedium,
+            ),
           ),
         ),
       ),
@@ -140,9 +142,11 @@ class NumberPad extends StatelessWidget {
         child: Center(
           child: Text(
             'CLEAR',
-            style: Theme.of(
-              context,
-            ).textTheme.titleSmall?.copyWith(fontSize: 14, height: 1.0),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontSize: 28,
+              height: 1.0,
+              color: AppTheme.textMedium,
+            ),
           ),
         ),
       ),
