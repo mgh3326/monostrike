@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/number_pad.dart';
 import '../widgets/digit_box.dart';
 import '../widgets/guess_row.dart';
+import '../services/sound_service.dart';
 
 class GameScreen extends StatefulWidget {
   const GameScreen({super.key});
@@ -67,6 +68,17 @@ class _GameScreenState extends State<GameScreen> {
     if (!GameEngine.isValidInput(_game.currentInput)) return;
 
     final guessResult = GuessResult.evaluate(_game.answer, _game.currentInput);
+
+    // Play sound effect based on result (priority: win > out > strike > ball)
+    if (guessResult.strikes == 4) {
+      SoundService().play(GameSound.win);
+    } else if (guessResult.isOut) {
+      SoundService().play(GameSound.out);
+    } else if (guessResult.strikes > 0) {
+      SoundService().play(GameSound.strike);
+    } else if (guessResult.balls > 0) {
+      SoundService().play(GameSound.ball);
+    }
 
     setState(() {
       _game = _game.copyWith(

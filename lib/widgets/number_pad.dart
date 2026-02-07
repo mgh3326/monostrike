@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_vibrate/flutter_vibrate.dart';
 import '../theme/app_theme.dart';
+import '../services/sound_service.dart';
 
 class NumberPad extends StatelessWidget {
   final Set<String> usedDigits;
@@ -71,6 +72,7 @@ class NumberPad extends StatelessWidget {
       onTap: isDisabled
           ? null
           : () {
+              SoundService().play(GameSound.tap);
               Vibrate.feedback(FeedbackType.light);
               onDigitPressed(digit);
             },
@@ -101,7 +103,10 @@ class NumberPad extends StatelessWidget {
 
   Widget _buildDeleteButton(BuildContext context) {
     return InkWell(
-      onTap: onDeletePressed,
+      onTap: () {
+        SoundService().play(GameSound.delete);
+        onDeletePressed();
+      },
       borderRadius: BorderRadius.circular(4),
       child: Container(
         height: 64,
@@ -126,7 +131,10 @@ class NumberPad extends StatelessWidget {
 
   Widget _buildClearButton(BuildContext context) {
     return InkWell(
-      onTap: onClearPressed,
+      onTap: () {
+        SoundService().play(GameSound.clear);
+        onClearPressed();
+      },
       borderRadius: BorderRadius.circular(4),
       child: Container(
         height: 64,
