@@ -28,15 +28,6 @@ class NumberPad extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(child: _buildClearButton(context)),
-              const SizedBox(width: 12),
-              Expanded(child: _buildDeleteButton(context)),
-            ],
-          ),
-          const SizedBox(height: 12),
           ...List.generate(3, (row) {
             return Padding(
               padding: row > 0
@@ -58,8 +49,13 @@ class NumberPad extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [Expanded(child: _buildDigitButton(context, '0'))],
+              children: [
+                Expanded(child: _buildClearButton(context)),
+                const SizedBox(width: 4),
+                Expanded(child: _buildDigitButton(context, '0')),
+                const SizedBox(width: 4),
+                Expanded(child: _buildDeleteButton(context)),
+              ],
             ),
           ),
         ],
@@ -108,7 +104,7 @@ class NumberPad extends StatelessWidget {
       onTap: onDeletePressed,
       borderRadius: BorderRadius.circular(4),
       child: Container(
-        height: 48,
+        height: 64,
         decoration: BoxDecoration(
           color: AppTheme.surface,
           border: Border.all(color: AppTheme.border, width: 2.5),
@@ -133,7 +129,7 @@ class NumberPad extends StatelessWidget {
       onTap: onClearPressed,
       borderRadius: BorderRadius.circular(4),
       child: Container(
-        height: 48,
+        height: 64,
         decoration: BoxDecoration(
           color: AppTheme.surface,
           border: Border.all(color: AppTheme.border, width: 2.5),

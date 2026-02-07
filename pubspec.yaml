@@ -1,5 +1,5 @@
 name: monostrike
-description: "A new Flutter project."
+description: "Monostrike - 숫자야구 게임. 4자리 숫자를 맞추는 클래식 숫자야구(Bulls and Cows) 게임. Strike와 Ball 힌트를 활용해 정답을 추리하세요!"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

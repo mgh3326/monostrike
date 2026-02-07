@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Monostrike - 숫자야구 게임. 4자리 숫자를 맞추는 클래식 숫자야구(Bulls and Cows) 게임. Strike와 Ball 힌트를 활용해 정답을 추리하세요!",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
